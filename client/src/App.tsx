@@ -35,7 +35,7 @@ function Router() {
   );
 }
 
-function App() {
+function AppContent() {
   const { isAuthenticated, isLoading } = useAuth();
 
   if (isLoading) {
@@ -48,15 +48,15 @@ function App() {
 
   if (!isAuthenticated) {
     return (
-      <QueryClientProvider client={queryClient}>
+      <>
         <Toaster />
         <LandingPage />
-      </QueryClientProvider>
+      </>
     );
   }
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <>
       <TooltipProvider>
         <SidebarProvider style={{ "--sidebar-width": "17rem" } as React.CSSProperties}>
           <div className="flex h-screen w-full bg-background overflow-hidden">
@@ -71,6 +71,14 @@ function App() {
         </SidebarProvider>
         <Toaster />
       </TooltipProvider>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AppContent />
     </QueryClientProvider>
   );
 }
